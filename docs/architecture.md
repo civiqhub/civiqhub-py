@@ -20,6 +20,7 @@ flowchart TD
   synthetic["synthetic<br>make_rows, make_truth, make_project"] --> client
   sources --> dataset
   dataset --> entities["entities<br>Entity, Group, Project, Article, ArticleVersion,<br>Paragraph, Placement, Citation, Proposal,<br>Amendment, Revision, Argument, Actant, Member,<br>Agent, Vote"]
+  agora["agora<br>Agora, AgoraTree"] --> entities
   entities --> values["values<br>Exposure, Role, ActantKind, AmendmentStatus,<br>Position, VoteState, VoteCounts, Participation"]
   entities --> listing["listing<br>Listing"]
   values --> errors["errors<br>CiviqHubError and its seven errors"]
@@ -32,6 +33,7 @@ flowchart TD
 | {py:mod}`civiqhub.values` | The closed choices of the product, {py:class}`~civiqhub.VoteCounts` and {py:class}`~civiqhub.Participation` | standard library |
 | {py:mod}`civiqhub.listing` | {py:class}`~civiqhub.Listing`, the frozen list of every collection | standard library |
 | {py:mod}`civiqhub.entities` | {py:class}`~civiqhub.Entity` and the objects of the product | standard library |
+| {py:mod}`civiqhub.agora` | {py:class}`~civiqhub.Agora` and {py:class}`~civiqhub.AgoraTree`, read-only views built from the amendment indexes | standard library |
 | {py:mod}`civiqhub.dataset` | {py:class}`~civiqhub.Dataset`, the format of the rows and its checks | standard library |
 | {py:mod}`civiqhub.sources` | {py:class}`~civiqhub.Source` and the three sources of the package | standard library (`urllib` for the API) |
 | {py:mod}`civiqhub.client` | {py:class}`~civiqhub.Client`, {py:func}`~civiqhub.connect`, {py:func}`~civiqhub.load` | standard library |
@@ -149,3 +151,4 @@ spreadsheet budget.ods aggregated
 | deprecated value | A value of an old dataset that the model no longer has, read and marked, never produced |
 | vote state | Where an Actant stands on a Revision: voted, abstained, not shown or unknown |
 | fingerprint | 16 hexadecimal characters of a SHA-256 of the rows; the same rows give the same fingerprint |
+| agora | A frozen, read-only view of a Proposal at one Revision, with the tree of Agoras of its Amendments |
