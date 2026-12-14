@@ -34,6 +34,7 @@ from .values import (
 )
 
 if TYPE_CHECKING:
+    from .agora import Agora
     from .dataset import Dataset
 
 __all__ = [
@@ -635,7 +636,8 @@ class Proposal(Entity):
 
     A Proposal changes through numbered Revisions, one of which is current. A vote is on
     one Revision: the vote counts of a Proposal are those of its current Revision, not a
-    sum over its Revisions.
+    sum over its Revisions. :attr:`agora` is the read-only Agora of the Proposal at its
+    current Revision; :meth:`agora_at` views another Revision.
 
     ``repr`` shows its id and the first 60 characters of its text, such as
     ``Proposal('p-01', 'Plant 150 trees in the parks.')``.
@@ -758,6 +760,31 @@ class Proposal(Entity):
             depth, proposal = stack.pop()
             yield depth, proposal
             stack.extend((depth + 1, child) for child in reversed(proposal.amendments))
+
+    @property
+    def agora(self) -> "Agora":
+        """The read-only Agora of this Proposal at its current Revision.
+
+        It is a view built from the indexes of the dataset, not a stored object. See
+        :class:`~civiqhub.agora.Agora`.
+        """
+        from .agora import Agora
+
+        return Agora.of(self)
+
+    def agora_at(self, revision: "Revision") -> "Agora":
+        """Return the read-only Agora of this Proposal at one of its Revisions.
+
+        Args:
+            revision: The Revision of this Proposal to view.
+
+        Raises:
+            NotFoundError: ``revision`` is not a Revision of this Proposal in this
+                dataset.
+        """
+        from .agora import Agora
+
+        return Agora.of(self, revision)
 
     @property
     def arguments(self) -> "Listing[Argument]":

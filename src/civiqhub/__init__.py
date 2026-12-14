@@ -18,6 +18,7 @@ of the product, :class:`~civiqhub.entities.Group`, :class:`~civiqhub.entities.Pr
 :class:`~civiqhub.entities.Citation`),
 :class:`~civiqhub.entities.Proposal`, :class:`~civiqhub.entities.Amendment`,
 :class:`~civiqhub.entities.Revision`, :class:`~civiqhub.entities.Argument`,
+:class:`~civiqhub.agora.Agora` (with :class:`~civiqhub.agora.AgoraTree`),
 :class:`~civiqhub.entities.Actant` (with :class:`~civiqhub.entities.Member` and
 :class:`~civiqhub.entities.Agent`) and :class:`~civiqhub.entities.Vote`. They share
 :class:`~civiqhub.listing.Listing` and :class:`~civiqhub.entities.Entity`, carry the values
@@ -27,6 +28,7 @@ of :mod:`civiqhub.values`, and raise the errors of :mod:`civiqhub.errors`.
 nobody, to try the SDK without a token.
 """
 
+from .agora import Agora, AgoraTree
 from .client import Client, connect, load
 from .dataset import Dataset
 from .entities import (
@@ -76,6 +78,8 @@ __all__ = [
     "Actant",
     "ActantKind",
     "Agent",
+    "Agora",
+    "AgoraTree",
     "Amendment",
     "AmendmentStatus",
     "ApiSource",
