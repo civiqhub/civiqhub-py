@@ -105,7 +105,7 @@ The fingerprint identifies the rows: the same rows give the same fingerprint, on
 
 ## Walk an Agora
 
-An {py:class}`civiqhub.Agora` is a frozen, read-only view of a Proposal at one Revision: the Proposal, its Arguments, the vote counts of that Revision, and the Agoras of the Amendments that target it. {py:class}`civiqhub.AgoraTree` is the tree from a root. Neither computes a verdict.
+Besides the word itself, Agora is a recursive acronym: AGORA stands for "Agora Gathers Opinions to Rule on Amendments". An {py:class}`civiqhub.Agora` is a frozen, read-only view of a Proposal at one Revision: the Proposal, its Arguments, the vote counts of that Revision, and the Agoras of the Amendments that target it. {py:class}`civiqhub.AgoraTree` is the tree from a root. Neither computes a verdict.
 
 ```python
 root = project.proposals["p-15"].agora
