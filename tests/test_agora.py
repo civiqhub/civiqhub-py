@@ -145,6 +145,24 @@ def test_agora_at_refuses_a_revision_of_another_proposal() -> None:
         proposal.agora_at(other)
 
 
+def test_the_agora_constructor_refuses_an_unknown_proposal() -> None:
+    dataset = reference()
+    with pytest.raises(NotFoundError, match="No proposal has the id 'p-99'"):
+        Agora(id="p-99", dataset=dataset, revision_id="p-01.r2")
+
+
+def test_the_agora_constructor_refuses_an_unknown_revision() -> None:
+    dataset = reference()
+    with pytest.raises(NotFoundError, match="is not a revision of the proposal 'p-01'"):
+        Agora(id="p-01", dataset=dataset, revision_id="p-01.r9")
+
+
+def test_the_agora_constructor_refuses_a_revision_of_another_proposal() -> None:
+    dataset = reference()
+    with pytest.raises(NotFoundError, match="is not a revision of the proposal 'p-01'"):
+        Agora(id="p-01", dataset=dataset, revision_id="p-02.r1")
+
+
 def test_two_agoras_are_equal_by_class_proposal_revision_and_dataset() -> None:
     dataset = reference()
     proposal = dataset.proposals["p-01"]
@@ -205,6 +223,17 @@ def test_find_raises_when_the_proposal_is_outside_the_tree() -> None:
         tree.find("p-02")
 
 
+def test_an_agora_tree_indexes_nodes_once() -> None:
+    agora = reference().proposals["p-01"].agora
+    tree = AgoraTree(agora)
+    nodes = tree.nodes()
+    assert nodes is tree.nodes()
+    assert all(tree.find(node.id) is node for node in nodes)
+    assert AgoraTree(agora) == tree
+    assert AgoraTree(reference().proposals["p-02"].agora) != tree
+    assert tree.find("p-06") is nodes[3]
+
+
 def test_a_tree_of_depth_1000_is_walked_without_recursion() -> None:
     root = Dataset(chain_rows(1000)).proposals["p-0000"].agora
     walked = list(root.walk())
@@ -215,6 +244,7 @@ def test_a_tree_of_depth_1000_is_walked_without_recursion() -> None:
     assert walked[-1].depth == 1000
     assert walked[-1].path == "/" + "/".join(f"p-{index:04d}" for index in range(1001))
     tree = AgoraTree(root)
+    assert tree.nodes() is tree.nodes()
     assert len(tree.nodes()) == 1001
     assert len(tree.edges()) == 1000
     assert tree.edges()[0] == ("p-0000", "p-0001")
@@ -222,6 +252,7 @@ def test_a_tree_of_depth_1000_is_walked_without_recursion() -> None:
     bottom_up = tree.order_bottom_up()
     assert bottom_up[0].id == "p-1000"
     assert bottom_up[-1].id == "p-0000"
+    assert tree.find("p-1000") is tree.nodes()[-1]
     assert tree.find("p-1000") == walked[-1]
 
 
