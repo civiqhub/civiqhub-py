@@ -4,8 +4,9 @@
 
 """Read-only views of a Proposal at one Revision, and the tree they form.
 
-AGORA stands for "Agora Gathers Opinions to Rule on Amendments". An :class:`Agora` is
-the deliberation attached to **one** Proposal: that Proposal at one Revision, the
+Besides the word itself, Agora is a recursive acronym: AGORA stands for
+"Agora Gathers Opinions to Rule on Amendments". An :class:`Agora` is the
+deliberation attached to **one** Proposal: that Proposal at one Revision, the
 Arguments on it, the vote counts of that Revision, and the Agoras of the Amendments
 that target it. An :class:`AgoraTree` is the tree of those Agoras from a root.
 
@@ -19,7 +20,7 @@ that a rename of the name Agora stays in one file.
 """
 
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import ClassVar
 
 from .entities import Amendment, Argument, Entity, Proposal, Revision, Vote
@@ -33,6 +34,9 @@ __all__ = ["Agora", "AgoraTree"]
 @dataclass(frozen=True, kw_only=True, eq=False, repr=False)
 class Agora(Entity):
     """A frozen, read-only view of a Proposal at one Revision.
+
+    Besides the word itself, Agora is a recursive acronym: AGORA stands for
+    "Agora Gathers Opinions to Rule on Amendments".
 
     It carries no formula and no verdict. Navigation uses the amendment indexes of the
     dataset, already checked for acyclicity when the dataset was built. ``repr`` shows
@@ -48,6 +52,16 @@ class Agora(Entity):
 
     #: The name of an Agora in messages.
     noun: ClassVar[str] = "agora"
+
+    def __post_init__(self) -> None:
+        proposal = self.dataset.proposals.get(self.id)
+        if proposal is None:
+            raise NotFoundError(f"No proposal has the id {self.id!r} in this dataset.")
+        if proposal.revisions.get(self.revision_id) is None:
+            raise NotFoundError(
+                f"The revision {self.revision_id!r} is not a revision of the proposal "
+                f"{self.id!r} in this dataset."
+            )
 
     def _label(self) -> str:
         return f"r{self.revision.number}"
@@ -189,15 +203,25 @@ class Agora(Entity):
 class AgoraTree:
     """The tree of Agoras from one root, built from the amendment indexes.
 
+    The parent-to-children index and the depth-first list of nodes are built once,
+    iteratively, when the tree is created.
+
     Args:
         root: The Agora at the top of this tree. Its descendants are included.
     """
 
     root: Agora
+    _nodes: tuple[Agora, ...] = field(init=False, repr=False, compare=False)
+    _by_id: dict[str, Agora] = field(init=False, repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        nodes = tuple(self.root.walk())
+        object.__setattr__(self, "_nodes", nodes)
+        object.__setattr__(self, "_by_id", {agora.id: agora for agora in nodes})
 
     def nodes(self) -> tuple[Agora, ...]:
         """Return every Agora of this tree, this root first, then depth first."""
-        return tuple(self.root.walk())
+        return self._nodes
 
     def edges(self) -> list[tuple[str, str]]:
         """Return the graph of this tree as a list of ``(parent id, child id)``.
@@ -217,10 +241,10 @@ class AgoraTree:
         Raises:
             NotFoundError: No Agora of this tree has this Proposal id.
         """
-        for agora in self.nodes():
-            if agora.id == proposal_id:
-                return agora
-        raise NotFoundError(f"No Agora has the proposal id {proposal_id!r} in this tree.")
+        found = self._by_id.get(proposal_id)
+        if found is None:
+            raise NotFoundError(f"No Agora has the proposal id {proposal_id!r} in this tree.")
+        return found
 
     def order_bottom_up(self) -> tuple[Agora, ...]:
         """Return the Agoras from the leaves to the root, without recursion.
