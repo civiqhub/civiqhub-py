@@ -22,6 +22,8 @@ EXPECTED = [
     "Actant",
     "ActantKind",
     "Agent",
+    "Agora",
+    "AgoraTree",
     "Amendment",
     "AmendmentStatus",
     "ApiSource",

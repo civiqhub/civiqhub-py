@@ -139,7 +139,18 @@ def test_the_token_leaks_nowhere(monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 PERSONAL = ("name", "email", "handle", "username", "user_id", "first_name", "last_name")
 
 
-@pytest.mark.parametrize("cls", [civiqhub.Actant, civiqhub.Member, civiqhub.Agent, civiqhub.Vote])
+@pytest.mark.parametrize(
+    "cls",
+    [
+        civiqhub.Actant,
+        civiqhub.Member,
+        civiqhub.Agent,
+        civiqhub.Vote,
+        civiqhub.Argument,
+        civiqhub.Proposal,
+        civiqhub.Agora,
+    ],
+)
 def test_an_actant_and_a_vote_have_no_personal_field(cls: type) -> None:
     names = {field.name for field in dataclasses.fields(cls)}
     assert names.isdisjoint(PERSONAL), names & set(PERSONAL)

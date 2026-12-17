@@ -103,6 +103,28 @@ file demo.json
 
 The fingerprint identifies the rows: the same rows give the same fingerprint, on every system.
 
+## Walk an Agora
+
+Besides the word itself, Agora is a recursive acronym: AGORA stands for "Agora Gathers Opinions to Rule on Amendments". An {py:class}`civiqhub.Agora` is a frozen, read-only view of a Proposal at one Revision: the Proposal, its Arguments, the vote counts of that Revision, and the Agoras of the Amendments that target it. {py:class}`civiqhub.AgoraTree` is the tree from a root. Neither computes a verdict.
+
+```python
+root = project.proposals["p-15"].agora
+print(root.id, root.depth, root.path)
+print(tuple(child.id for child in root.children))
+tree = civiqhub.AgoraTree(root)
+print(tree.edges())
+print([node.id for node in tree.order_bottom_up()])
+```
+
+```text
+p-15 0 /p-15
+('p-16',)
+[('p-15', 'p-16')]
+['p-16', 'p-15']
+```
+
+{py:attr}`Proposal.agora <civiqhub.entities.Proposal.agora>` views the current Revision. {py:meth}`Proposal.agora_at <civiqhub.entities.Proposal.agora_at>` views another one. The walk is iterative: it does not use Python recursion.
+
 ## Connect with a token
 
 To read your own Project, create a personal access token in the settings of the Project and set it in the environment variable `CIVIQHUB_TOKEN`. {py:func}`civiqhub.connect` reads it, and gives a {py:class}`civiqhub.Client`:

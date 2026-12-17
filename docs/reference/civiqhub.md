@@ -25,6 +25,7 @@ civiqhub.errors
 civiqhub.values
 civiqhub.listing
 civiqhub.entities
+civiqhub.agora
 civiqhub.dataset
 civiqhub.sources
 civiqhub.client
