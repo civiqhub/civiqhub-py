@@ -110,7 +110,7 @@ class AgoraReading:
         """The fingerprint of the engine computation, 16 hexadecimal characters.
 
         The same dataset, the same settings and the same seed give the same
-        fingerprint. It is the fingerprint of :attr:`result`.
+        fingerprint. It is the fingerprint of ``result``.
         """
         fingerprint: str = self.result.fingerprint()
         return fingerprint
@@ -123,7 +123,7 @@ class AgoraReading:
 
     @property
     def verdicts(self) -> tuple[Any, ...]:
-        """The ``ItemVerdict`` of each node, in the order of :attr:`nodes`.
+        """The ``ItemVerdict`` of each node, in the order of ``nodes``.
 
         Empty when the engine result has no value.
         """
