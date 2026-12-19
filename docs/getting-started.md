@@ -123,7 +123,7 @@ p-15 0 /p-15
 ['p-16', 'p-15']
 ```
 
-{py:attr}`Proposal.agora <civiqhub.entities.Proposal.agora>` views the current Revision. {py:meth}`Proposal.agora_at <civiqhub.entities.Proposal.agora_at>` views another one. The walk is iterative: it does not use Python recursion.
+{py:attr}`Proposal.agora <civiqhub.entities.Proposal.agora>` views the current Revision. {py:meth}`Proposal.agora_at <civiqhub.entities.Proposal.agora_at>` views another one. The walk is iterative: it does not use Python recursion. To read a verdict, install the extra `civiqhub[selene]` and call {py:func}`civiqhub.read_agora`; see [`civiqhub.analysis`](reference/civiqhub.analysis.md).
 
 ## Connect with a token
 

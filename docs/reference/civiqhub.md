@@ -26,6 +26,7 @@ civiqhub.values
 civiqhub.listing
 civiqhub.entities
 civiqhub.agora
+civiqhub.analysis
 civiqhub.dataset
 civiqhub.sources
 civiqhub.client

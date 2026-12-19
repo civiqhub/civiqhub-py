@@ -54,8 +54,12 @@ def modules_after(code: str) -> set[str]:
 
 @pytest.mark.parametrize(
     "code",
-    ["import civiqhub", "import civiqhub\nciviqhub.make_project().proposals[0].vote_counts"],
-    ids=["import", "synthetic-project"],
+    [
+        "import civiqhub",
+        "import civiqhub.analysis",
+        "import civiqhub\nciviqhub.make_project().proposals[0].vote_counts",
+    ],
+    ids=["import", "import-analysis", "synthetic-project"],
 )
 def test_the_core_loads_the_standard_library_only(code: str) -> None:
     added = modules_after(code) - modules_after("")
@@ -149,6 +153,7 @@ PERSONAL = ("name", "email", "handle", "username", "user_id", "first_name", "las
         civiqhub.Argument,
         civiqhub.Proposal,
         civiqhub.Agora,
+        civiqhub.AgoraReading,
     ],
 )
 def test_an_actant_and_a_vote_have_no_personal_field(cls: type) -> None:
@@ -186,7 +191,14 @@ def modules_of_the_package() -> list[Path]:
 
 def test_the_modules_of_the_package_are_found() -> None:
     names = {path.name for path in modules_of_the_package()}
-    assert {"__init__.py", "values.py", "dataset.py", "sources.py", "client.py"} <= names
+    assert {
+        "__init__.py",
+        "analysis.py",
+        "values.py",
+        "dataset.py",
+        "sources.py",
+        "client.py",
+    } <= names
 
 
 @pytest.mark.parametrize("path", modules_of_the_package(), ids=lambda path: path.name)

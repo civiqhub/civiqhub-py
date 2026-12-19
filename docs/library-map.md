@@ -18,6 +18,7 @@ Every name below is exported by the package: `import civiqhub` is enough, and {p
 | Read the Proposals and their Revisions | {py:attr}`Project.proposals <civiqhub.entities.Project.proposals>`, {py:attr}`Proposal.revisions <civiqhub.entities.Proposal.revisions>`, {py:attr}`Proposal.current_revision <civiqhub.entities.Proposal.current_revision>` | [`entities`](reference/civiqhub.entities.md) |
 | Walk the tree of the Amendments | {py:class}`civiqhub.Amendment`, {py:meth}`Proposal.walk_amendments <civiqhub.entities.Proposal.walk_amendments>` | [`entities`](reference/civiqhub.entities.md) |
 | Walk the Agora of a Proposal, and the tree of its Amendments | {py:attr}`Proposal.agora <civiqhub.entities.Proposal.agora>`, {py:meth}`Proposal.agora_at <civiqhub.entities.Proposal.agora_at>`, {py:class}`civiqhub.Agora`, {py:class}`civiqhub.AgoraTree` | [`agora`](reference/civiqhub.agora.md) |
+| Read the Agora with the engine | {py:func}`civiqhub.read_agora`, {py:class}`civiqhub.AgoraReading` | [`analysis`](reference/civiqhub.analysis.md) |
 | Walk the tree of the Arguments | {py:attr}`Proposal.arguments <civiqhub.entities.Proposal.arguments>`, {py:attr}`Argument.depth <civiqhub.entities.Argument.depth>`, {py:class}`civiqhub.Position` | [`entities`](reference/civiqhub.entities.md), [`values`](reference/civiqhub.values.md) |
 | Read the participation | {py:attr}`Project.participation <civiqhub.entities.Project.participation>`, {py:class}`civiqhub.Participation` | [`values`](reference/civiqhub.values.md) |
 | Know when the data were read | {py:attr}`Project.as_of <civiqhub.entities.Project.as_of>` | [`entities`](reference/civiqhub.entities.md) |
@@ -96,4 +97,4 @@ In the reference, the **[source]** link next to a name opens the code that defin
 
 ## Not written yet
 
-The bridge to the engine `civiqhub-selene` (the collective regimes, the vote matrix, co-clustering and consensus between opinion groups) is planned.
+The rest of the engine bridge (the vote matrix, co-clustering, consensus between opinion groups, and the later Agora steps of issue 27) is planned. {py:func}`civiqhub.read_agora` is the first crossing.

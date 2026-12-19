@@ -20,7 +20,9 @@ of the product, :class:`~civiqhub.entities.Group`, :class:`~civiqhub.entities.Pr
 :class:`~civiqhub.entities.Revision`, :class:`~civiqhub.entities.Argument`,
 :class:`~civiqhub.agora.Agora` (with :class:`~civiqhub.agora.AgoraTree`),
 :class:`~civiqhub.entities.Actant` (with :class:`~civiqhub.entities.Member` and
-:class:`~civiqhub.entities.Agent`) and :class:`~civiqhub.entities.Vote`. They share
+:class:`~civiqhub.entities.Agent`) and :class:`~civiqhub.entities.Vote`.
+:func:`~civiqhub.analysis.read_agora` reads those Agoras with the engine
+``civiqhub-selene`` and returns an :class:`~civiqhub.analysis.AgoraReading`. They share
 :class:`~civiqhub.listing.Listing` and :class:`~civiqhub.entities.Entity`, carry the values
 of :mod:`civiqhub.values`, and raise the errors of :mod:`civiqhub.errors`.
 
@@ -29,6 +31,7 @@ nobody, to try the SDK without a token.
 """
 
 from .agora import Agora, AgoraTree
+from .analysis import AgoraReading, read_agora
 from .client import Client, connect, load
 from .dataset import Dataset
 from .entities import (
@@ -79,6 +82,7 @@ __all__ = [
     "ActantKind",
     "Agent",
     "Agora",
+    "AgoraReading",
     "AgoraTree",
     "Amendment",
     "AmendmentStatus",
@@ -123,6 +127,7 @@ __all__ = [
     "make_project",
     "make_rows",
     "make_truth",
+    "read_agora",
 ]
 
 #: Version of the package, in PEP 440 notation.
