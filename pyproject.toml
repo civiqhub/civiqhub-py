@@ -24,6 +24,13 @@ classifiers = [
 ]
 dependencies = []
 
+# PyPI rejects direct git URLs in published metadata. This extra tracks
+# civiqhub-selene's develop branch (0.4.0.dev0), where
+# civiqhub_selene.ordinal.verdicts lives, until 0.4.0 is on PyPI; switch to
+# "civiqhub-selene>=0.4.0" when that release is published.
+[project.optional-dependencies]
+selene = ["civiqhub-selene @ git+https://github.com/civiqhub/civiqhub-selene.git@develop"]
+
 [project.urls]
 Homepage = "https://civiqhub.com"
 Documentation = "https://civiqhub.github.io/civiqhub-py/"
@@ -48,6 +55,11 @@ docs = [
 
 [tool.hatch.version]
 path = "src/civiqhub/__init__.py"
+
+# Required for the selene extra, which tracks civiqhub-selene@develop by git URL
+# until 0.4.0 is on PyPI. Hatchling otherwise refuses the direct reference.
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/civiqhub"]
