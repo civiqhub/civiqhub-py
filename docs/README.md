@@ -35,7 +35,7 @@ This builds the documentation of the code you have, as one site without versions
 | `reference/` | The reference: one page per public module, generated from the docstrings |
 | `_build/` | The output of the build. Not committed |
 
-The pages of the bridge to the engine are planned and not written yet.
+The reference of the optional bridge is [`reference/civiqhub.analysis.md`](reference/civiqhub.analysis.md).
 
 ## Thème du site
 

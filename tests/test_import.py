@@ -23,6 +23,7 @@ EXPECTED = [
     "ActantKind",
     "Agent",
     "Agora",
+    "AgoraReading",
     "AgoraTree",
     "Amendment",
     "AmendmentStatus",
@@ -67,6 +68,7 @@ EXPECTED = [
     "make_project",
     "make_rows",
     "make_truth",
+    "read_agora",
 ]
 
 

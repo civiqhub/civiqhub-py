@@ -51,7 +51,7 @@
 
 ## State of the package
 
-Pre-alpha. The objects of the product, their loading from the API, a file or memory, and a synthetic Project are written. The CiviqHub API is not published yet, so reading it is provisional. The bridge to the engine is planned. The version on PyPI, 0.0.1, only reserves the name.
+Pre-alpha. The objects of the product, their loading from the API, a file or memory, and a synthetic Project are written. The CiviqHub API is not published yet, so reading it is provisional. The optional bridge {py:mod}`civiqhub.analysis` reads an Agora with the engine `civiqhub-selene`. The version on PyPI, 0.0.1, only reserves the name.
 
 ```{toctree}
 :hidden:
